@@ -141,10 +141,13 @@
     }
   }
   /* Each page's text as written into its HTML file by scripts/prerender.js, for
-     search engines and link previews. Visitors see it only for the moment
-     before React replaces it, so it just needs to be readable on the dark
-     background. */
+     search engines and link previews. React replaces it within a moment, so
+     it stays hidden meanwhile instead of flashing up as a plain list. It shows
+     without JavaScript (the <noscript> style in index.html), and after 4s in
+     case the app's code fails to load. */
   .prerender {
+    visibility: hidden;
+    animation: prerender-reveal 0s 4s forwards;
     max-width: 60rem;
     margin: 0 auto;
     padding: 6rem 1.25rem;
@@ -167,5 +170,11 @@
   .prerender ol {
     list-style: none;
     padding: 0;
+  }
+
+  @keyframes prerender-reveal {
+    to {
+      visibility: visible;
+    }
   }
 }

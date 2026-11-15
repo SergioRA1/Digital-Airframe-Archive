@@ -18,6 +18,10 @@ Behaviour that is checked by hand in a browser rather than by the test suite. Ru
 - At the top of a page, switching language stays at the top.
 - Opening the switch in a new tab, then following another link in the first tab, starts that page at the top.
 
+## First load
+- In a new tab on a slow connection (DevTools: Slow 4G), the page's plain text list never flashes up before the boot overlay; the screen stays dark.
+- With JavaScript switched off, the page still shows its text and links.
+
 ## Aircraft pages
 - The back-to-top button is hidden on the first screen, appears after scrolling past it, and returns to the top.
 - It works on the J-20 and F-22 pages as well as the data-driven ones.
