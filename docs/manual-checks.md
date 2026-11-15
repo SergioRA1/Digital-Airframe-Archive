@@ -33,3 +33,7 @@ Behaviour that is checked by hand in a browser rather than by the test suite. Ru
 - The lime buttons move and lighten slightly while pressed.
 - The header's current section is underlined as well as lime.
 - Figures in the comparison table line up in columns.
+- The lime reading-progress bar at the top eases after each wheel step instead of jumping.
+- With the menu open below desktop width, the page behind it does not scroll, and nothing shifts sideways when it opens.
+- Arriving at an aircraft page from another page, its three hero figures rise in one after another, after the title.
+- The hangar's archive teaser photos still appear and fade in.

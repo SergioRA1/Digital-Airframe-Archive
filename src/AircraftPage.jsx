@@ -279,7 +279,21 @@ function AircraftPage({ page, introDelay = 0.1 }) {
           <div className="mx-auto mt-8 flex w-full max-w-[1500px] items-end justify-between border-t border-white/10 pt-5">
             <div className="grid grid-cols-3 gap-8 font-mono text-xs sm:text-[10px] uppercase tracking-[.18em] text-white/50 md:gap-16">
               {page.heroStats.map(([value, label], index) => (
-                <div key={label}>
+                <m.div
+                  key={label}
+                  initial={{
+                    opacity: 0,
+                    y: 8,
+                  }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                  }}
+                  transition={{
+                    delay: introDelay + 0.5 + index * 0.08,
+                    duration: 0.5,
+                  }}
+                >
                   <b
                     className={`block text-xs ${
                       index === 2 ? "text-lime-300" : "text-white/80"
@@ -288,7 +302,7 @@ function AircraftPage({ page, introDelay = 0.1 }) {
                     {value}
                   </b>
                   {label}
-                </div>
+                </m.div>
               ))}
             </div>
 

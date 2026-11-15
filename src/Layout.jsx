@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, m, useScroll } from "framer-motion";
+import { AnimatePresence, m, useScroll, useSpring } from "framer-motion";
 import {
   ArrowUpRight,
   Camera,
@@ -147,12 +147,19 @@ export function GridBackdrop() {
 
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
+  // A stiff spring: the bar keeps up with the page but eases instead of
+  // jumping on each wheel step.
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 400,
+    damping: 40,
+    restDelta: 0.001,
+  });
 
   return (
     <m.div
       className="fixed inset-x-0 top-0 z-60 h-0.5 origin-left bg-lime-300"
       style={{
-        scaleX: scrollYProgress,
+        scaleX: progress,
       }}
       aria-hidden="true"
     />
@@ -305,6 +312,25 @@ export function PageHeader({
       setShortcutHint(t.shortcutOther);
     }
   }, [t.shortcutMac, t.shortcutOther]);
+
+  // The open menu covers the screen: keep the page behind it from scrolling,
+  // and fill the scrollbar's place so the page doesn't shift sideways.
+  useEffect(() => {
+    if (!menuOpen) {
+      return undefined;
+    }
+
+    const { style } = document.body;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    const previous = [style.overflow, style.paddingRight];
+
+    style.overflow = "hidden";
+    style.paddingRight = `${scrollbar}px`;
+
+    return () => {
+      [style.overflow, style.paddingRight] = previous;
+    };
+  }, [menuOpen]);
 
   // ⌘K on a Mac, Ctrl+K elsewhere, opens the menu with the field focused
   // (only below xl width; at xl and above, SearchPalette handles it).

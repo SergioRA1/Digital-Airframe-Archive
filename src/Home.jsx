@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { m } from "framer-motion";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { usePhotoLoaded } from "./photoLoading.js";
@@ -21,10 +21,33 @@ import {
   goToSection,
   useActiveSection,
 } from "./Layout.jsx";
-import { photos } from "./photos.js";
 import { Comparison } from "./Comparison.jsx";
 import { counts } from "./counts.js";
 import { srcSet } from "./imageSizes.js";
+
+// The archive teaser sits below the fold, so the photo list (shared with the
+// aircraft pages) loads after the hangar instead of inside its bundle.
+function useTeaserPhotos() {
+  const [photos, setPhotos] = useState(null);
+
+  useEffect(() => {
+    let current = true;
+
+    import("./photos.js")
+      .then((module) => {
+        if (current) {
+          setPhotos(module.photos);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      current = false;
+    };
+  }, []);
+
+  return photos;
+}
 
 // One representative frame per aircraft for the archive teaser.
 const teaser = [
@@ -294,18 +317,20 @@ function TeaserTile({ label, photo, href }) {
       href={href}
       className="group relative block aspect-4/3 overflow-hidden bg-[#080b0c]"
     >
-      <img
-        ref={loaded.ref}
-        src={photo.src}
-        srcSet={srcSet(photo.src)}
-        sizes="(min-width: 640px) 25vw, 50vw"
-        alt={t.preview(label)}
-        loading="lazy"
-        decoding="async"
-        className={`h-full w-full object-cover transition duration-500 group-hover:scale-105 ${
-          loaded.loaded ? "opacity-70 group-hover:opacity-100" : "opacity-0"
-        }`}
-      />
+      {photo && (
+        <img
+          ref={loaded.ref}
+          src={photo.src}
+          srcSet={srcSet(photo.src)}
+          sizes="(min-width: 640px) 25vw, 50vw"
+          alt={t.preview(label)}
+          loading="lazy"
+          decoding="async"
+          className={`h-full w-full object-cover transition duration-500 group-hover:scale-105 ${
+            loaded.loaded ? "opacity-70 group-hover:opacity-100" : "opacity-0"
+          }`}
+        />
+      )}
 
       <span className="absolute bottom-3 left-3 font-mono text-xs sm:text-[10px] uppercase tracking-[.2em] text-white">
         {label}
@@ -318,6 +343,7 @@ function Home({ introDelay = 0.1 }) {
   const t = useText(text);
   const language = useLanguage();
   const href = useHref();
+  const teaserPhotos = useTeaserPhotos();
   const translate = useTerm();
   const activeSection = useActiveSection(sectionIds);
   const [origin, setOrigin] = useState("All");
@@ -527,9 +553,9 @@ function Home({ introDelay = 0.1 }) {
             <div className="grid grid-cols-2 gap-px overflow-hidden border border-white/10 bg-white/10 sm:grid-cols-4">
               {teaser.map(([label, key]) => (
                 <TeaserTile
-                  key={key}
+                  key={teaserPhotos ? key : `${key}-waiting`}
                   label={label}
-                  photo={photos[key]}
+                  photo={teaserPhotos?.[key]}
                   href={href("#/archive")}
                 />
               ))}
