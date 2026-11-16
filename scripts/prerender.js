@@ -25,9 +25,11 @@ import {
 } from "../src/data/gallery.js";
 import { mergeGlossaries } from "../src/glossary.js";
 import { formatDate, localise, term } from "../src/i18n.js";
+import { legal as englishLegal } from "../src/data/legal.js";
 import { aircraft as spanishAircraft } from "../src/locales/es/aircraft.js";
 import { peers as spanishPeers } from "../src/locales/es/peers.js";
 import spanishGallery from "../src/locales/es/gallery.js";
+import spanishLegal from "../src/locales/es/legal.js";
 import {
   aircraftSlugs,
   allRoutes,
@@ -36,7 +38,7 @@ import {
   pageName,
   routePath,
 } from "../src/routes.js";
-import { siteUrl } from "../src/site.js";
+import { goatcounterCode, siteUrl } from "../src/site.js";
 import {
   aircraftPreview,
   hangarPreview,
@@ -62,6 +64,9 @@ const text = {
     glossary: "Glossary",
     glossaryDescription:
       "Every technical term defined in the aircraft files, from AESA radars to catapult launches, with the aircraft each one applies to.",
+    legal: "Legal and privacy",
+    legalDescription:
+      "Who runs Airframe Archive, how its content may be used, and what happens to visitors' data.",
     gallery: "Gallery",
     specifications: "Specifications",
     history: "History",
@@ -87,6 +92,9 @@ const text = {
     glossary: "Glosario",
     glossaryDescription:
       "Todos los términos técnicos definidos en las fichas de aeronaves, desde los radares AESA hasta el lanzamiento por catapulta, con los aviones a los que se aplica cada uno.",
+    legal: "Aviso legal y privacidad",
+    legalDescription:
+      "Quién gestiona Airframe Archive, cómo puede usarse su contenido y qué ocurre con los datos de los visitantes.",
     gallery: "Galería",
     specifications: "Especificaciones",
     history: "Historia",
@@ -121,6 +129,10 @@ const peersIn = {
 const galleryTextIn = {
   en: englishGalleryText,
   es: localise(englishGalleryText, spanishGallery.galleryText),
+};
+const legalIn = {
+  en: englishLegal,
+  es: localise(englishLegal, spanishLegal.legal),
 };
 
 // Each aircraft's specifications and milestones, in both languages. J-20 and
@@ -174,6 +186,23 @@ const entryFor = (slug, language) =>
 
 const link = (route, label, attributes = "") =>
   `<a href="${escape(routePath(route))}"${attributes}>${escape(label)}</a>`;
+
+// A paragraph whose [text](address) inline links become <a> elements. Every
+// piece of text is escaped.
+const textWithLinks = (value) => {
+  let html = "";
+  let position = 0;
+
+  for (const match of value.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g)) {
+    html += escape(value.slice(position, match.index));
+    html += `<a href="${escape(match[2])}" target="_blank" rel="noreferrer">${escape(
+      match[1],
+    )}</a>`;
+    position = match.index + match[0].length;
+  }
+
+  return `${html}${escape(value.slice(position))}`;
+};
 
 // The header and navigation shared by every page: home, the other language,
 // every aircraft and the three tools.
@@ -313,6 +342,32 @@ function page(route) {
     };
   }
 
+  if (slug === "legal") {
+    const doc = legalIn[language];
+    const paragraphs = (section) =>
+      section.paragraphs
+        .map((paragraph) => `<p>${textWithLinks(paragraph)}</p>`)
+        .join("");
+
+    return {
+      description: t.legalDescription,
+      body: `<h1>${escape(doc.title.join(" "))}</h1><p>${escape(doc.intro)}</p>${doc.sections
+        .map((section) => {
+          // The visitor statistics paragraph follows the privacy section's
+          // own, as on the page.
+          const analytics =
+            section.id === "privacy"
+              ? `<p>${textWithLinks(
+                  goatcounterCode ? section.analyticsOn : section.analyticsOff,
+                )}</p>`
+              : "";
+
+          return `<h2>${escape(section.heading)}</h2>${paragraphs(section)}${analytics}`;
+        })
+        .join("")}`,
+    };
+  }
+
   if (slug === "archive") {
     const archive = galleryTextIn[language].archive;
 
@@ -401,6 +456,12 @@ const previewLabels = {
       [photos, "Photographs"],
       [aircraftCount, "Aircraft"],
     ],
+    legal: ["LEGAL", "NOTICE"],
+    legalEyebrow: "Notice",
+    legalStats: () => [
+      ["NO", "Cookies"],
+      ["0", "Trackers"],
+    ],
   },
   es: {
     generation: "Generación",
@@ -437,6 +498,12 @@ const previewLabels = {
     archiveStats: (photos, aircraftCount) => [
       [photos, "Fotografías"],
       [aircraftCount, "Aviones"],
+    ],
+    legal: ["AVISO", "LEGAL"],
+    legalEyebrow: "Aviso legal",
+    legalStats: () => [
+      ["NO", "Cookies"],
+      ["0", "Rastreadores"],
     ],
   },
 };
@@ -486,6 +553,7 @@ function preview(route) {
       archive: () => labels.archiveStats(photoCount, aircraftSlugs.length),
       glossary: () =>
         labels.glossaryStats(glossaryIn(language).length, aircraftSlugs.length),
+      legal: () => labels.legalStats(),
     }[name]();
     const silhouettes = {
       home: ["j-20"],
@@ -493,6 +561,7 @@ function preview(route) {
       timeline: aircraftSlugs,
       archive: aircraftSlugs.slice(0, 4),
       glossary: [],
+      legal: [],
     }[name].map(silhouetteOf);
 
     alt = `Airframe: ${top} ${bottom}`;

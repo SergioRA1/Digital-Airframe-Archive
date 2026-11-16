@@ -23,6 +23,7 @@ import { navigate } from "./routes.js";
 import { rememberPosition } from "./scrollAnchor.js";
 import { SearchPalette } from "./SearchPalette.jsx";
 import { startsWord } from "./search.js";
+import { siteUrl } from "./site.js";
 
 const text = {
   en: {
@@ -43,6 +44,8 @@ const text = {
     disclaimer:
       "Independent educational and visual design concept. This is not an official manufacturer or military website.",
     madeBy: "Made by",
+    legal: "Legal and privacy",
+    reportError: "Report a data error",
   },
   es: {
     archive: "ARCHIVO DIGITAL",
@@ -62,6 +65,8 @@ const text = {
     disclaimer:
       "Concepto independiente de diseño visual y divulgación. No es un sitio web oficial de ningún fabricante ni de ninguna fuerza armada.",
     madeBy: "Hecho por",
+    legal: "Aviso legal y privacidad",
+    reportError: "Informar de un error",
   },
 };
 
@@ -686,6 +691,14 @@ export function PageFooter({ label }) {
   const t = useText(text);
   const href = useHref();
 
+  // The data-error issue form is prefilled with the page the reader was on.
+  // Before the app is running, the site's address stands in for it.
+  const reportHref =
+    "https://github.com/SergioRA1/Digital-Airframe-Archive/issues/new?template=data-error.yml&page=" +
+    encodeURIComponent(
+      typeof window === "undefined" ? siteUrl : window.location.href,
+    );
+
   return (
     <footer className="relative border-t border-white/10 px-5 py-12 md:px-10">
       <div className="mx-auto flex max-w-[1500px] flex-col justify-between gap-8 md:flex-row md:items-end">
@@ -700,6 +713,20 @@ export function PageFooter({ label }) {
         <div className="flex flex-wrap items-center gap-8 font-mono text-xs sm:text-[10px] uppercase tracking-[.2em] text-white/50">
           <a href={href("#/")} className="transition hover:text-lime-300">
             {t.allAircraft}
+          </a>
+
+          <a href={href("#/legal")} className="transition hover:text-lime-300">
+            {t.legal}
+          </a>
+
+          <a
+            href={reportHref}
+            target="_blank"
+            rel="noreferrer"
+            className="transition hover:text-lime-300"
+          >
+            {t.reportError}
+            <span className="sr-only"> ({t.opensInNewTab})</span>
           </a>
 
           <button

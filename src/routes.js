@@ -17,7 +17,7 @@ export const aircraftSlugs = aircraft
   .filter((entry) => entry.available)
   .map((entry) => entry.slug);
 
-export const toolPages = ["archive", "compare", "timeline", "glossary"];
+export const toolPages = ["archive", "compare", "timeline", "glossary", "legal"];
 
 const pageNames = [...toolPages, ...aircraftSlugs];
 
@@ -138,6 +138,10 @@ const pageTitles = {
   glossary: {
     en: "Glossary",
     es: "Glosario",
+  },
+  legal: {
+    en: "Legal and privacy",
+    es: "Aviso legal y privacidad",
   },
   "j-20": "J-20",
   "f-22": "F-22",

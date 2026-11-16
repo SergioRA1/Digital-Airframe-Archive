@@ -1,0 +1,38 @@
+name: Data error
+description: Report a wrong or outdated figure, date, caption or source on the site.
+title: "Data error: "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the archive accurate. Issues are public: don't include personal details.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address or aircraft where you saw the error.
+      placeholder: https://sergiora1.github.io/Digital-Airframe-Archive/f-35/
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: What is wrong
+      description: Quote the figure or text as it appears on the page.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What it should be
+      description: The correct value or wording.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to an official statement or report that supports the correction.
+    validations:
+      required: false

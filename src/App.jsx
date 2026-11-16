@@ -131,6 +131,12 @@ const pages = {
       () => import("./locales/es/glossary.js"),
     ),
   ),
+  legal: pageEntry(
+    localised(
+      () => import("./LegalPage.jsx"),
+      () => import("./locales/es/legal.js"),
+    ),
+  ),
   "j-20": pageEntry(
     localised(
       () => import("./J20.jsx"),

@@ -128,6 +128,15 @@ export const pairs = [
     english: () => load("../src/data/gallery.js", namedExports),
     spanish: () => load("../src/locales/es/gallery.js"),
   },
+  // Wrapped in { legal }, like the Spanish module's own shape, so the two-part
+  // `title` ("Aviso legal" / "y privacidad") is checked as ordinary text
+  // rather than dropped as a page's fixed ["F", "35"] heading.
+  {
+    name: "data/legal (legal page)",
+    english: () =>
+      load("../src/data/legal.js", (module) => ({ legal: module.legal })),
+    spanish: () => load("../src/locales/es/legal.js"),
+  },
 ];
 
 const isPlainObject = (value) =>
