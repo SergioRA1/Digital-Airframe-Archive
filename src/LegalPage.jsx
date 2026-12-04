@@ -1,4 +1,5 @@
 import { m } from "framer-motion";
+import { useEffect } from "react";
 
 import { legal } from "./data/legal.js";
 import { localise, useText } from "./i18n.js";
@@ -28,29 +29,33 @@ const text = {
 const sectionIds = legal.sections.map((section) => section.id);
 
 // The paragraphs hold inline links written "[text](address)"; they become
-// <a> elements, and the rest of the text stays as text.
+// <a> elements, and the rest of the text stays as text. Web links open in a
+// new tab; an email address ("mailto:") opens the mail app.
 function textWithLinks(value, opensInNewTab) {
   const parts = [];
   let position = 0;
   let index = 0;
 
-  for (const match of value.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g)) {
+  for (const match of value.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)]+|mailto:[^)]+)\)/g)) {
     if (match.index > position) {
       parts.push(value.slice(position, match.index));
     }
 
     index += 1;
+    const isEmail = match[2].startsWith("mailto:");
 
     parts.push(
       <a
         key={index}
         href={match[2]}
-        target="_blank"
-        rel="noreferrer"
+        target={isEmail ? undefined : "_blank"}
+        rel={isEmail ? undefined : "noreferrer"}
         className="text-lime-300 underline decoration-lime-300/50 underline-offset-4 transition hover:decoration-lime-300"
       >
         {match[1]}
-        {opensInNewTab && <span className="sr-only"> ({opensInNewTab})</span>}
+        {opensInNewTab && !isEmail && (
+          <span className="sr-only"> ({opensInNewTab})</span>
+        )}
       </a>,
     );
     position = match.index + match[0].length;
@@ -86,6 +91,22 @@ function LegalPage({ introDelay = 0.1, translation }) {
     ? privacy.analyticsOn
     : privacy.analyticsOff;
   const shownNotice = goatcounterCode ? "analyticsOn" : "analyticsOff";
+
+  // A link such as legal/#storage (the footer's cookies link) opens the
+  // page at that section. Again once the fonts have loaded, since they can
+  // move it.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const target = id && document.getElementById(id);
+
+    if (target) {
+      const jump = () =>
+        target.scrollIntoView({ block: "start", behavior: "instant" });
+
+      jump();
+      document.fonts?.ready.then(jump);
+    }
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#050708] text-[#edf0e9] selection:bg-lime-300 selection:text-black">

@@ -45,6 +45,7 @@ const text = {
       "Independent educational and visual design concept. This is not an official manufacturer or military website.",
     madeBy: "Made by",
     legal: "Legal and privacy",
+    cookies: "Cookies",
     reportError: "Report a data error",
   },
   es: {
@@ -66,6 +67,7 @@ const text = {
       "Concepto independiente de diseño visual y divulgación. No es un sitio web oficial de ningún fabricante ni de ninguna fuerza armada.",
     madeBy: "Hecho por",
     legal: "Aviso legal y privacidad",
+    cookies: "Cookies",
     reportError: "Informar de un error",
   },
 };
@@ -717,6 +719,10 @@ export function PageFooter({ label }) {
 
           <a href={href("#/legal")} className="transition hover:text-lime-300">
             {t.legal}
+          </a>
+
+          <a href={`${href("#/legal")}#storage`} className="transition hover:text-lime-300">
+            {t.cookies}
           </a>
 
           <a

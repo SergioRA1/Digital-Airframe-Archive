@@ -11,3 +11,9 @@ export const siteUrl = `https://sergiora1.github.io${basePath}`;
 // needed. Off while this is empty. To turn it on, create a free GoatCounter
 // account and put its code here: "airframe" for airframe.goatcounter.com.
 export const goatcounterCode = "";
+
+// Google Search Console ownership check. In Search Console, add the site as a
+// "URL prefix" property for `siteUrl`, choose the "HTML tag" method and put
+// the tag's content value here (only the code, not the whole tag). Every
+// built page then carries it. Empty: no tag.
+export const googleSiteVerification = "";

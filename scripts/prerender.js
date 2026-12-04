@@ -193,11 +193,13 @@ const textWithLinks = (value) => {
   let html = "";
   let position = 0;
 
-  for (const match of value.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g)) {
+  for (const match of value.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)]+|mailto:[^)]+)\)/g)) {
+    const newTab = match[2].startsWith("mailto:")
+      ? ""
+      : ' target="_blank" rel="noreferrer"';
+
     html += escape(value.slice(position, match.index));
-    html += `<a href="${escape(match[2])}" target="_blank" rel="noreferrer">${escape(
-      match[1],
-    )}</a>`;
+    html += `<a href="${escape(match[2])}"${newTab}>${escape(match[1])}</a>`;
     position = match.index + match[0].length;
   }
 
@@ -585,6 +587,54 @@ function preview(route) {
   return { url: siteUrl + file, alt };
 }
 
+// Structured data (schema.org JSON-LD) for search engines: the site itself on
+// the home page, and a breadcrumb trail (hangar, page, gallery) on the others.
+// JSON-LD is data, not a script, so the Content Security Policy allows it.
+function structuredData(route, title, description, url) {
+  const { language, aircraft: page, gallery } = route;
+  const t = text[language];
+  const home = absolute({ language, aircraft: null, gallery: false });
+  const inLanguage = t.locale.replace("_", "-");
+  let data;
+
+  if (!page) {
+    data = {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "Airframe",
+      url: home,
+      description,
+      inLanguage,
+    };
+  } else {
+    const crumbs = [
+      [t.homeHeading, home],
+      [pageName(page, language), absolute({ language, aircraft: page, gallery: page === "archive" })],
+    ];
+
+    if (gallery && page !== "archive") {
+      crumbs.push([t.gallery, url]);
+    }
+
+    data = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      name: title,
+      itemListElement: crumbs.map(([name, item], index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name,
+        item,
+      })),
+    };
+  }
+
+  // "<" can't close the script element once escaped.
+  const json = JSON.stringify(data).replaceAll("<", "\\u003c");
+
+  return `<script type="application/ld+json">${json}</script>`;
+}
+
 function head(route, title, description) {
   const urls = alternates(route);
   const image = preview(route);
@@ -606,7 +656,8 @@ function head(route, title, description) {
     <meta property="og:image" content="${escape(image.url)}" />
     <meta property="og:image:width" content="${previewWidth}" />
     <meta property="og:image:height" content="${previewHeight}" />
-    <meta property="og:image:alt" content="${escape(image.alt)}" />`;
+    <meta property="og:image:alt" content="${escape(image.alt)}" />
+    ${structuredData(route, title, description, url)}`;
 }
 
 const template = readFileSync(new URL("index.html", dist), "utf8");
