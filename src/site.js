@@ -16,4 +16,4 @@ export const goatcounterCode = "";
 // "URL prefix" property for `siteUrl`, choose the "HTML tag" method and put
 // the tag's content value here (only the code, not the whole tag). Every
 // built page then carries it. Empty: no tag.
-export const googleSiteVerification = "";
+export const googleSiteVerification = "Ua-zxM_KJ2UNbcIhB6xZDA1Drya1rYyUNxK7zj2D0Ns";
