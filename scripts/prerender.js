@@ -25,10 +25,12 @@ import {
 } from "../src/data/gallery.js";
 import { mergeGlossaries } from "../src/glossary.js";
 import { formatDate, localise, term } from "../src/i18n.js";
+import { generations as englishGenerations } from "../src/data/generations.js";
 import { legal as englishLegal } from "../src/data/legal.js";
 import { aircraft as spanishAircraft } from "../src/locales/es/aircraft.js";
 import { peers as spanishPeers } from "../src/locales/es/peers.js";
 import spanishGallery from "../src/locales/es/gallery.js";
+import spanishGenerations from "../src/locales/es/generations.js";
 import spanishLegal from "../src/locales/es/legal.js";
 import {
   aircraftSlugs,
@@ -61,6 +63,9 @@ const text = {
     timelineDescription:
       "Every milestone of every aircraft in the hangar on one timeline, filterable by origin and by how well each milestone is sourced.",
     archive: "Visual archive",
+    generations: "Fighter generations",
+    generationsDescription:
+      "Fighter jet generations from the first subsonic jets to sixth-generation programmes, what defines each one, and where every aircraft in the hangar fits.",
     glossary: "Glossary",
     glossaryDescription:
       "Every technical term defined in the aircraft files, from AESA radars to catapult launches, with the aircraft each one applies to.",
@@ -89,6 +94,9 @@ const text = {
     timelineDescription:
       "Todos los hitos de todos los aviones del hangar en una sola cronología, filtrable por origen y por la fiabilidad de la fuente de cada hito.",
     archive: "Archivo visual",
+    generations: "Generaciones de cazas",
+    generationsDescription:
+      "Las generaciones de cazas a reacción, desde los primeros reactores subsónicos hasta los programas de sexta generación, qué define cada una y dónde encaja cada avión del hangar.",
     glossary: "Glosario",
     glossaryDescription:
       "Todos los términos técnicos definidos en las fichas de aeronaves, desde los radares AESA hasta el lanzamiento por catapulta, con los aviones a los que se aplica cada uno.",
@@ -133,6 +141,11 @@ const galleryTextIn = {
 const legalIn = {
   en: englishLegal,
   es: localise(englishLegal, spanishLegal.legal),
+};
+
+const generationsIn = {
+  en: englishGenerations,
+  es: localise(englishGenerations, spanishGenerations.generations),
 };
 
 // Each aircraft's specifications and milestones, in both languages. J-20 and
@@ -224,6 +237,7 @@ function navigation(route) {
     ["timeline", t.timeline],
     ["archive", t.archive],
     ["glossary", t.glossary],
+    ["generations", t.generations],
   ]
     .map(
       ([page, label]) =>
@@ -344,6 +358,34 @@ function page(route) {
     };
   }
 
+  if (slug === "generations") {
+    const doc = generationsIn[language];
+
+    return {
+      description: t.generationsDescription,
+      body: `<h1>${escape(doc.title.join(" "))}</h1><p>${escape(doc.intro)}</p><p>${escape(doc.notice)}</p>${doc.sections
+        .map((section) => {
+          const inHangar = aircraftIn[language].filter(
+            (entry) => entry.available && entry.generation === section.id,
+          );
+
+          return `<h2>${escape(section.label)}: ${escape(section.heading)}</h2><p>${escape(section.era)}</p><p>${escape(section.summary)}</p><ul>${section.traits
+            .map((trait) => `<li>${escape(trait)}</li>`)
+            .join("")}</ul><p>${escape(section.examples)}</p>${
+            inHangar.length > 0
+              ? `<ul>${inHangar
+                  .map(
+                    (entry) =>
+                      `<li>${link({ language, aircraft: entry.slug }, `${entry.designation} ${entry.name}`)}</li>`,
+                  )
+                  .join("")}</ul>`
+              : ""
+          }`;
+        })
+        .join("")}`,
+    };
+  }
+
   if (slug === "legal") {
     const doc = legalIn[language];
     const paragraphs = (section) =>
@@ -458,6 +500,12 @@ const previewLabels = {
       [photos, "Photographs"],
       [aircraftCount, "Aircraft"],
     ],
+    generations: ["FIGHTER", "GENERATIONS"],
+    generationsEyebrow: "Reference",
+    generationsStats: (aircraftCount) => [
+      ["1–6", "Generations"],
+      [aircraftCount, "Aircraft placed"],
+    ],
     legal: ["LEGAL", "NOTICE"],
     legalEyebrow: "Notice",
     legalStats: () => [
@@ -500,6 +548,12 @@ const previewLabels = {
     archiveStats: (photos, aircraftCount) => [
       [photos, "Fotografías"],
       [aircraftCount, "Aviones"],
+    ],
+    generations: ["GENERACIONES", "DE CAZAS"],
+    generationsEyebrow: "Referencia",
+    generationsStats: (aircraftCount) => [
+      ["1–6", "Generaciones"],
+      [aircraftCount, "Aviones situados"],
     ],
     legal: ["AVISO", "LEGAL"],
     legalEyebrow: "Aviso legal",
@@ -555,6 +609,7 @@ function preview(route) {
       archive: () => labels.archiveStats(photoCount, aircraftSlugs.length),
       glossary: () =>
         labels.glossaryStats(glossaryIn(language).length, aircraftSlugs.length),
+      generations: () => labels.generationsStats(aircraftSlugs.length),
       legal: () => labels.legalStats(),
     }[name]();
     const silhouettes = {
@@ -563,6 +618,7 @@ function preview(route) {
       timeline: aircraftSlugs,
       archive: aircraftSlugs.slice(0, 4),
       glossary: [],
+      generations: ["mig-29", "f-16", "f-35"],
       legal: [],
     }[name].map(silhouetteOf);
 

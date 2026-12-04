@@ -11,7 +11,13 @@ export function startsWord(text, term) {
 }
 
 // Tool pages in the order they should appear in the empty query state
-const orderedToolPages = ["compare", "timeline", "glossary", "archive"];
+const orderedToolPages = [
+  "compare",
+  "timeline",
+  "glossary",
+  "generations",
+  "archive",
+];
 
 // Search aircraft and tool pages using the same matching logic as the menu search.
 // Returns { aircraft: [...], pages: [...] } with max 6 aircraft results.
