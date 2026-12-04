@@ -27,8 +27,8 @@ const f2 = {
     exhaust: "M576 446 Q608 466 640 446",
   },
   next: {
-    href: "#/j-20",
-    label: "Chengdu J-20",
+    href: "#/j-10",
+    label: "Chengdu J-10C",
   },
 
   designHeading: "An F-16, rebuilt for Japan.",

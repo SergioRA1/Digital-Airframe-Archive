@@ -17,7 +17,14 @@ export const aircraftSlugs = aircraft
   .filter((entry) => entry.available)
   .map((entry) => entry.slug);
 
-export const toolPages = ["archive", "compare", "timeline", "glossary", "legal"];
+export const toolPages = [
+  "archive",
+  "compare",
+  "timeline",
+  "glossary",
+  "generations",
+  "legal",
+];
 
 const pageNames = [...toolPages, ...aircraftSlugs];
 
@@ -139,6 +146,10 @@ const pageTitles = {
     en: "Glossary",
     es: "Glosario",
   },
+  generations: {
+    en: "Generations",
+    es: "Generaciones",
+  },
   legal: {
     en: "Legal and privacy",
     es: "Aviso legal y privacidad",
@@ -159,6 +170,10 @@ const pageTitles = {
   "su-35": "Su-35",
   "fa-18": "F/A-18E/F",
   "f-2": "F-2",
+  "j-10": "J-10C",
+  "jf-17": "JF-17",
+  "mig-29": "MiG-29",
+  "mirage-2000": "Mirage 2000",
 };
 
 const titles = {

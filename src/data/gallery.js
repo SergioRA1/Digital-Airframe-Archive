@@ -924,6 +924,182 @@ export const captions = {
     description:
       "Two F-2s fly low over the sea, where the aircraft was designed to fight.",
   },
+  "j10-g1": {
+    title: "J-10C at LIMA",
+    subtitle: "Langkawi · 2023",
+    description: "A PLAAF J-10C in action during the LIMA 2023 exhibition.",
+  },
+  "j10-g2": {
+    title: "August 1st takeoff",
+    subtitle: "Changchun · 2023",
+    description: "A J-10 of the August 1st Aerobatics Team takes off at the Changchun air show.",
+  },
+  "j10-g3": {
+    title: "Zhuhai display",
+    subtitle: "Zhuhai · 2018",
+    description: "An August 1st Chengdu J-10 on display at the Zhuhai air show.",
+  },
+  "j10-g4": {
+    title: "J-10B with missiles",
+    subtitle: "Zhuhai · 2018",
+    description: "A J-10B carrying PL-8 and PL-12 air-to-air missiles lands at Zhuhai Jinwan airport ahead of Airshow China 2018.",
+  },
+  "j10-g5": {
+    title: "PLAAF J-10B",
+    subtitle: "Zhuhai · 2018",
+    description: "A PLAAF J-10B with PL-12 and PL-8B missiles at the Zhuhai air show.",
+  },
+  "j10-g6": {
+    title: "J-10 at MAKS",
+    subtitle: "Zhukovsky · 2013",
+    description: "A Chengdu J-10 at the MAKS-2013 international aerospace salon.",
+  },
+  "j10-g7": {
+    title: "J-10SY taxiing",
+    subtitle: "Changchun · 2025",
+    description: "A two-seat J-10SY of the August 1st team taxis at the Changchun air show.",
+  },
+  "j10-g8": {
+    title: "71 formation",
+    subtitle: "Beijing · 2021",
+    description: "J-10 fighters fly in a 71-shaped formation over Tian'anmen Square for the July 1st celebrations.",
+  },
+  "jf17-g1": {
+    title: "Thunder at Paris",
+    subtitle: "Paris · 2019",
+    description: "A Pakistan Air Force JF-17 Thunder on display at the Paris Air Show in June 2019.",
+  },
+  "jf17-g2": {
+    title: "Block 3 on show",
+    subtitle: "July · 2025",
+    description: "A Pakistan Air Force JF-17 Thunder Block 3, photographed in July 2025.",
+  },
+  "jf17-g3": {
+    title: "Static display",
+    subtitle: "Paris · 2019",
+    description: "A JF-17 Thunder seen at the Paris Air Show in June 2019.",
+  },
+  "jf17-g4": {
+    title: "On the tarmac",
+    subtitle: "Paris · 2019",
+    description: "A JF-17 Thunder at the Paris Air Show in June 2019.",
+  },
+  "jf17-g5": {
+    title: "Azerbaijani JF-17C",
+    subtitle: "Azerbaijan · 2024",
+    description: "JF-17C multirole aircraft presented to the President of Azerbaijan in September 2024.",
+  },
+  "jf17-g6": {
+    title: "Kamra Thunder",
+    subtitle: "Paris · 2019",
+    description: "A PAC Kamra JF-17 Thunder at the Paris Air Show in June 2019.",
+  },
+  "jf17-g7": {
+    title: "Paris 2015",
+    subtitle: "Paris · 2015",
+    description: "A Pakistan Air Force JF-17 at the Paris Air Show in June 2015.",
+  },
+  "jf17-g8": {
+    title: "Thunder close-up",
+    subtitle: "Paris · 2019",
+    description: "A JF-17 Thunder at the Paris Air Show in June 2019.",
+  },
+  "mig29-g1": {
+    title: "Fulcrum at SIAF",
+    subtitle: "Malacky-Kuchyňa, Slovakia · 2022",
+    description:
+      "A MiG-29 on the ground at the Slovak International Air Fest 2022 at Malacky-Kuchyňa airbase.",
+  },
+  "mig29-g2": {
+    title: "Indian Navy display",
+    subtitle: "MILAN 2022 · 2022",
+    description:
+      "Indian naval MiG-29s taking part in an air show demonstration as part of the MILAN 2022 exercise.",
+  },
+  "mig29-g3": {
+    title: "Fulcrum and Spartan",
+    subtitle: "Malacky-Kuchyňa, Slovakia · 2022",
+    description:
+      "A MiG-29 and an Alenia C-27J Spartan at the Slovak International Air Fest 2022.",
+  },
+  "mig29-g4": {
+    title: "Fulcrum on the apron",
+    subtitle: "Malacky-Kuchyňa, Slovakia · 2022",
+    description:
+      "A MiG-29 seen on the ground at the Slovak International Air Fest 2022.",
+  },
+  "mig29-g5": {
+    title: "Fulcrum close-up",
+    subtitle: "Malacky-Kuchyňa, Slovakia · 2022",
+    description:
+      "A MiG-29 photographed at the Slovak International Air Fest 2022 at Malacky-Kuchyňa airbase.",
+  },
+  "mig29-g6": {
+    title: "Missing man formation",
+    subtitle: "Colorado Springs, USA · 2024",
+    description:
+      "Three F-22 Raptors and a MiG-29 fly a missing man formation during a funeral ceremony at the U.S. Air Force Academy.",
+  },
+  "mig29-g7": {
+    title: "Ex-Luftwaffe Fulcrum",
+    subtitle: "Poland · 2013",
+    description:
+      "A MiG-29G that began with the East German air force, later served in the German and Polish air forces, and is now retired.",
+  },
+  "mig29-g8": {
+    title: "MiG-29A on display",
+    subtitle: "Kubinka, Russia · 2012",
+    description:
+      "A MiG-29A on display outside the 121st Aircraft Repair Plant at Kubinka, Russia.",
+  },
+  "mirage2000-g1": {
+    title: "Qatar Emiri Mirage",
+    subtitle: "Souda Bay, Greece · 2011",
+    description:
+      "A Qatar Emiri Air Force Mirage 2000-5 takes off for a Joint Task Force Odyssey Dawn mission.",
+  },
+  "mirage2000-g2": {
+    title: "Emirati formation",
+    subtitle: "Afghanistan · 2008",
+    description:
+      "Several Emirati Mirage 2000 fighters fly in formation over Afghanistan during exercise Iron Falcon.",
+  },
+  "mirage2000-g3": {
+    title: "Greek departure",
+    subtitle: "Aviano, Italy · 2000",
+    description:
+      "A Hellenic Air Force Mirage 2000 rotates out of Aviano Air Base after a week of training with the 510th Fighter Squadron.",
+  },
+  "mirage2000-g4": {
+    title: "Over Iraq",
+    subtitle: "Iraq · 2016",
+    description:
+      "A French Mirage 2000D receives fuel from a U.S. Air Force KC-135 Stratotanker over Iraq.",
+  },
+  "mirage2000-g5": {
+    title: "Peruvian pass",
+    subtitle: "Peru · 2015",
+    description:
+      "A Peruvian Air Force Mirage 2000P performs a high-speed pass during the CÁCERES 2015 exercises.",
+  },
+  "mirage2000-g6": {
+    title: "Ramex Delta",
+    subtitle: "Fairford, UK · 2015",
+    description:
+      "The Ramex Delta display team at the Royal International Air Tattoo 2015.",
+  },
+  "mirage2000-g7": {
+    title: "Red Flag Alaska",
+    subtitle: "Eielson AFB, USA · 2009",
+    description:
+      "A French Air Force Mirage 2000D takes off from Eielson Air Force Base for exercise Red Flag-Alaska 09-2.",
+  },
+  "mirage2000-g8": {
+    title: "Djibouti launch",
+    subtitle: "Djibouti · 2014",
+    description:
+      "A French Air Force Mirage 2000 of Fighter Squadron 03/011 Corsica takes off from French Airbase 188 for a joint exercise with U.S. Marine Harriers.",
+  },
 };
 
 // The text of each gallery page, keyed by aircraft slug.
@@ -1039,6 +1215,32 @@ export const galleryText = {
     label: "Airframe / F-2",
     intro:
       "A collection of public-domain and freely licensed photographs of the F-2, from exercises over Guam to flying displays at Japanese air bases.",
+  },
+  "j-10": {
+    name: "J-10C",
+    fullName: "Chengdu J-10C",
+    label: "Airframe / J-10C",
+    intro: "A collection of photographs of the J-10 family, from air-show displays to ceremonial flypasts.",
+  },
+  "jf-17": {
+    name: "JF-17",
+    fullName: "PAC JF-17 Thunder",
+    label: "Airframe / JF-17",
+    intro: "A collection of photographs of the JF-17 Thunder at air shows and in service with export customers.",
+  },
+  "mig-29": {
+    name: "MiG-29",
+    fullName: "Mikoyan MiG-29",
+    label: "Airframe / MiG-29",
+    intro:
+      "A collection of photographs of the MiG-29, from air-show displays in Slovakia and India to preserved and privately owned airframes.",
+  },
+  "mirage-2000": {
+    name: "Mirage 2000",
+    fullName: "Dassault Mirage 2000",
+    label: "Airframe / Mirage 2000",
+    intro:
+      "A collection of Mirage 2000 photographs from French, Emirati, Qatari, Greek and Peruvian service.",
   },
   archive: {
     name: "Archive",

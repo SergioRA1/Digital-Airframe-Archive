@@ -103,6 +103,7 @@ const terms = {
     France: "Francia",
     Sweden: "Suecia",
     "South Korea": "Corea del Sur",
+    Pakistan: "Pakistán",
     Japan: "Japón",
     "Public domain": "Dominio público",
   },

@@ -100,4 +100,28 @@ export const peers = [
     wingspan: "8,4 m",
     layout: "Ala en delta con plano canard, una deriva",
   },
+  {
+    name: "Chengdu J-10C",
+    length: "≈ 16,9 m",
+    wingspan: "≈ 9,8 m",
+    layout: "Delta con canards, deriva única",
+  },
+  {
+    name: "PAC JF-17 Thunder",
+    length: "≈ 14,33 m",
+    wingspan: "≈ 9,44 m",
+    layout: "Delta truncado, deriva única",
+  },
+  {
+    name: "Mikoyan MiG-29",
+    length: "≈ 17,3 m",
+    wingspan: "≈ 11,4 m",
+    layout: "Ala en flecha integrada, doble deriva",
+  },
+  {
+    name: "Dassault Mirage 2000",
+    length: "≈ 14,4 m",
+    wingspan: "≈ 9,1 m",
+    layout: "Ala delta, deriva única, sin canards",
+  },
 ];

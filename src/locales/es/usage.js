@@ -140,4 +140,36 @@ export const usage = {
       "Solo se construyeron 98 y la línea de producción cerró en 2011, así que las pérdidas no pueden reponerse y los repuestos son limitados. Es un diseño de cuarta generación sin furtividad, y muchas de sus cifras de prestaciones no se publican oficialmente.",
     ],
   ),
+  "j-10": panel(
+    "Un caza polivalente chino monomotor con configuración de ala delta con canards, la versión más avanzada de la familia J-10 que ya vuela también en Pakistán.",
+    [
+      "El J-10C lleva un radar de control de tiro AESA de fabricación nacional, el motor WS-10B y misiles aire-aire PL-10 y PL-15. Tiene once puntos de anclaje para hasta 5.600 kg de misiles, bombas y depósitos lanzables, y un único cañón GSh-23.",
+      "El J-10C entró en servicio de combate en la Fuerza Aérea del EPL en abril de 2018. La versión de exportación, el J-10CE, fue encargada por Pakistán y sus primeros aviones se incorporaron en marzo de 2022. Según informes, el modelo participó en el conflicto entre India y Pakistán de mayo de 2025.",
+      "La célula no es furtiva, aunque se informa de que su firma radar está reducida. Algunas cifras de prestaciones, como el techo de servicio, son estimaciones y no cifras oficiales.",
+    ],
+  ),
+  "jf-17": panel(
+    "Un caza polivalente ligero monomotor construido conjuntamente por Pakistán y China, y el pilar de la Fuerza Aérea de Pakistán.",
+    [
+      "El JF-17 lleva armas aire-aire, aire-superficie y antibuque, bombas guiadas y no guiadas, y un cañón de dos tubos en hasta siete puntos de anclaje. El Bloque 3 añade un radar AESA, un visor y mira montados en el casco, y un sistema de búsqueda y seguimiento por infrarrojos.",
+      "Entró en servicio en la PAF en 2007 y se ha empleado en operaciones antiterroristas y en acciones aire-aire y aire-tierra, incluidos los enfrentamientos entre India y Pakistán de 2019 y 2025. También sirve en Myanmar, Nigeria y Azerbaiyán, y se ofrece para la exportación.",
+      "Es un diseño ligero con un solo motor y una carga útil modesta en comparación con cazas mayores. Algunas afirmaciones sobre exportación y combate son según informes y no están confirmadas de forma independiente.",
+    ],
+  ),
+  "mig-29": panel(
+    "Un caza ruso ligero y ágil de los años setenta, concebido como contrapartida del Su-27 y exportado ampliamente por todo el mundo.",
+    [
+      "El MiG-29 es muy ágil a baja velocidad, y su visor montado en el casco y sus misiles de combate cercano R-73 le dan una sólida capacidad de corto alcance. Lleva un cañón de 30 mm y hasta unos siete puntos de anclaje para armas aire-aire y, en los modelos posteriores, aire-tierra.",
+      "Entró en servicio soviético en 1983 y se exportó ampliamente, con más de treinta países que lo han operado. Ha entrado en combate en la guerra del Golfo, la guerra de Kosovo, la guerra de Kargil y la guerra de Ucrania, donde, según informes, los aviones ucranianos se han integrado con el misil AGM-88 HARM.",
+      "Los primeros aviones tenían poco combustible y alcance limitado y carecían de HOTAS y enlace de datos, lo que restringía la conciencia situacional. Muchas versiones de exportación se rebajaron, y el modelo ha tenido un historial operativo desigual según el operador.",
+    ],
+  ),
+  "mirage-2000": panel(
+    "Un compacto caza francés monomotor de ala delta, vendido ampliamente en el extranjero y empleado en combate desde la guerra del Golfo hasta Ucrania.",
+    [
+      "El Mirage 2000 combina un único turbofán M53 con un ala delta con mandos de vuelo por cable. Lleva dos cañones de 30 mm y hasta nueve puntos de anclaje para misiles aire-aire, bombas guiadas por láser y, en algunas versiones, el misil nuclear ASMP. Los Mirage 2000-5 posteriores tienen el radar multifunción RDY y pueden disparar hasta seis misiles MICA.",
+      "Entró en servicio en Francia en 1984 y ha volado en la guerra del Golfo, las guerras de Bosnia y Kosovo, Afganistán y Siria. La India lo usó en la guerra de Kargil y en enfrentamientos posteriores con Pakistán. Francia donó aviones Mirage 2000-5 a Ucrania, con el primero entregado en febrero de 2025.",
+      "La célula es pequeña y no es furtiva, y el modelo está siendo sustituido en el servicio francés por el Rafale. Las flotas de exportación se han enfrentado a altos costes de mantenimiento, y Taiwán ha informado de una baja disponibilidad. Las cifras de esta página describen el avión básico, no todas las variantes.",
+    ],
+  ),
 };

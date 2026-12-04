@@ -239,4 +239,64 @@ export const aircraft = [
       "M608 46 L620 118 L628 188 L652 232 L668 258 L666 282 L822 394 L822 414 L692 410 L766 440 L756 458 L668 446 L640 458 L608 464 L576 458 L548 446 L460 458 L450 440 L524 410 L394 414 L394 394 L550 282 L548 258 L564 232 L588 188 L596 118 Z",
     available: true,
   },
+  {
+    slug: "j-10",
+    generation: "4.5",
+    designation: "J-10C",
+    name: "Vigorous Dragon",
+    manufacturer: "Chengdu",
+    origin: "China",
+    firstFlight: "2013",
+    service: "2018",
+    summary:
+      "A single-engine Chinese multirole fighter with a canard delta layout, the most advanced version of the J-10 family.",
+    silhouette:
+      "M608 40 L618 112 L626 162 L688 192 L692 208 L634 224 L644 258 L826 408 L826 424 L672 434 L640 450 L626 462 L608 466 L590 462 L576 450 L544 434 L390 424 L390 408 L572 258 L582 224 L524 208 L528 192 L590 162 L598 112 Z",
+    available: true,
+  },
+  {
+    slug: "jf-17",
+    generation: "4",
+    designation: "JF-17",
+    name: "Thunder",
+    manufacturer: "PAC / Chengdu",
+    origin: "Pakistan",
+    firstFlight: "2003",
+    service: "2007",
+    summary:
+      "A single-engine lightweight multirole fighter developed jointly by Pakistan and China, and the backbone of the Pakistan Air Force.",
+    silhouette:
+      "M608 46 L620 120 L628 188 L648 230 L664 262 L664 290 L782 380 L784 404 L690 404 L752 432 L744 452 L664 440 L636 454 L608 460 L580 454 L552 440 L472 452 L464 432 L526 404 L432 404 L434 380 L552 290 L552 262 L568 230 L588 188 L596 120 Z",
+    available: true,
+  },
+  {
+    slug: "mig-29",
+    generation: "4",
+    designation: "MiG-29",
+    name: "Fulcrum",
+    manufacturer: "Mikoyan",
+    origin: "Russia",
+    firstFlight: "1977",
+    service: "1983",
+    summary:
+      "A twin-engine Soviet air-superiority fighter of the 1970s, built to counter the F-15 and F-16 and exported to more than thirty nations.",
+    silhouette:
+      "M608 44 L620 118 L636 186 L660 226 L694 262 L840 350 L840 374 L712 386 L746 440 L736 458 L690 448 L672 466 L630 464 L608 474 L586 464 L544 466 L526 448 L480 458 L470 440 L504 386 L376 374 L376 350 L522 262 L556 226 L580 186 L596 118 Z",
+    available: true,
+  },
+  {
+    slug: "mirage-2000",
+    generation: "4",
+    designation: "Mirage 2000",
+    name: "Tailless delta",
+    manufacturer: "Dassault Aviation",
+    origin: "France",
+    firstFlight: "1978",
+    service: "1984",
+    summary:
+      "A single-engine delta-wing multirole fighter built by Dassault and flown by ten nations as an affordable interceptor and strike aircraft.",
+    silhouette:
+      "M608 40 L620 116 L630 172 L652 212 L660 244 L844 420 L844 434 L668 438 L640 452 L608 458 L576 452 L548 438 L372 434 L372 420 L556 244 L564 212 L586 172 L596 116 Z",
+    available: true,
+  },
 ];

@@ -16,6 +16,10 @@ import rafale from "./pages/rafale.js";
 import su35 from "./pages/su35.js";
 import su57 from "./pages/su57.js";
 import typhoon from "./pages/typhoon.js";
+import j10 from "./pages/j10.js";
+import jf17 from "./pages/jf17.js";
+import mig29 from "./pages/mig29.js";
+import mirage2000 from "./pages/mirage2000.js";
 
 export const dataPages = [
   f35,
@@ -32,4 +36,8 @@ export const dataPages = [
   su35,
   fa18,
   f2,
+  j10,
+  jf17,
+  mig29,
+  mirage2000,
 ];

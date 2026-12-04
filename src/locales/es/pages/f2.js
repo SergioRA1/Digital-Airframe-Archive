@@ -13,7 +13,7 @@ export default {
     ["1995", "Primer vuelo"],
   ],
   next: {
-    label: "Chengdu J-20",
+    label: "Chengdu J-10C",
   },
 
   designHeading: "Un F-16 rehecho para Japón.",

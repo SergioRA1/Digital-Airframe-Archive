@@ -68,6 +68,10 @@ const pageNames = [
   "su35",
   "fa18",
   "f2",
+  "j10",
+  "jf17",
+  "mig29",
+  "mirage2000",
 ];
 
 // An absent module counts as an empty translation, so missing work shows up
@@ -136,6 +140,15 @@ export const pairs = [
     english: () =>
       load("../src/data/legal.js", (module) => ({ legal: module.legal })),
     spanish: () => load("../src/locales/es/legal.js"),
+  },
+  // Wrapped like the legal page, for the same reason.
+  {
+    name: "data/generations (generations page)",
+    english: () =>
+      load("../src/data/generations.js", (module) => ({
+        generations: module.generations,
+      })),
+    spanish: () => load("../src/locales/es/generations.js"),
   },
 ];
 

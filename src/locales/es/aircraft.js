@@ -82,4 +82,24 @@ export const aircraft = [
     summary:
       "El caza monomotor de Japón, desarrollado a partir del F-16 con un ala de materiales compuestos más grande y el primer radar AESA de un caza de serie.",
   },
+  {
+    name: "Dragón Vigoroso",
+    summary:
+      "Un caza polivalente chino monomotor con configuración de ala delta con canards, la versión más avanzada de la familia J-10.",
+  },
+  {
+    name: "Thunder",
+    summary:
+      "Un caza polivalente ligero monomotor desarrollado conjuntamente por Pakistán y China, y la columna vertebral de la Fuerza Aérea de Pakistán.",
+  },
+  {
+    name: "Fulcrum",
+    summary:
+      "Un caza soviético bimotor de superioridad aérea de los años setenta, concebido para contrarrestar al F-15 y al F-16 y exportado a más de treinta países.",
+  },
+  {
+    name: "Delta sin cola",
+    summary:
+      "Un caza polivalente monomotor de ala delta construido por Dassault y volado por diez naciones como un interceptor y avión de ataque asequible.",
+  },
 ];

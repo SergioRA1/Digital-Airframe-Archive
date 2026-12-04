@@ -131,6 +131,12 @@ const pages = {
       () => import("./locales/es/glossary.js"),
     ),
   ),
+  generations: pageEntry(
+    localised(
+      () => import("./Generations.jsx"),
+      () => import("./locales/es/generations.js"),
+    ),
+  ),
   legal: pageEntry(
     localised(
       () => import("./LegalPage.jsx"),
@@ -163,6 +169,10 @@ const pages = {
   "su-35": pageEntry(dataPage("su35", () => import("./pages/su35.js"))),
   "fa-18": pageEntry(dataPage("fa18", () => import("./pages/fa18.js"))),
   "f-2": pageEntry(dataPage("f2", () => import("./pages/f2.js"))),
+  "j-10": pageEntry(dataPage("j10", () => import("./pages/j10.js"))),
+  "jf-17": pageEntry(dataPage("jf17", () => import("./pages/jf17.js"))),
+  "mig-29": pageEntry(dataPage("mig29", () => import("./pages/mig29.js"))),
+  "mirage-2000": pageEntry(dataPage("mirage2000", () => import("./pages/mirage2000.js"))),
 };
 
 // Track preloaded addresses to avoid duplicates

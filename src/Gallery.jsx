@@ -539,6 +539,50 @@ const f2Images = [
   entry("f2-g10", "10", photos.f2_g10),
 ];
 
+const j10Images = [
+  entry("j10-g1", "01", photos.j10_g1),
+  entry("j10-g2", "02", photos.j10_g2),
+  entry("j10-g3", "03", photos.j10_g3),
+  entry("j10-g4", "04", photos.j10_g4),
+  entry("j10-g5", "05", photos.j10_g5),
+  entry("j10-g6", "06", photos.j10_g6),
+  entry("j10-g7", "07", photos.j10_g7),
+  entry("j10-g8", "08", photos.j10_g8),
+];
+
+const jf17Images = [
+  entry("jf17-g1", "01", photos.jf17_g1),
+  entry("jf17-g2", "02", photos.jf17_g2),
+  entry("jf17-g3", "03", photos.jf17_g3),
+  entry("jf17-g4", "04", photos.jf17_g4),
+  entry("jf17-g5", "05", photos.jf17_g5),
+  entry("jf17-g6", "06", photos.jf17_g6),
+  entry("jf17-g7", "07", photos.jf17_g7),
+  entry("jf17-g8", "08", photos.jf17_g8),
+];
+
+const mig29Images = [
+  entry("mig29-g1", "01", photos.mig29_g1),
+  entry("mig29-g2", "02", photos.mig29_g2),
+  entry("mig29-g3", "03", photos.mig29_g3),
+  entry("mig29-g4", "04", photos.mig29_g4),
+  entry("mig29-g5", "05", photos.mig29_g5),
+  entry("mig29-g6", "06", photos.mig29_g6),
+  entry("mig29-g7", "07", photos.mig29_g7),
+  entry("mig29-g8", "08", photos.mig29_g8),
+];
+
+const mirage2000Images = [
+  entry("mirage2000-g1", "01", photos.mirage2000_g1),
+  entry("mirage2000-g2", "02", photos.mirage2000_g2),
+  entry("mirage2000-g3", "03", photos.mirage2000_g3),
+  entry("mirage2000-g4", "04", photos.mirage2000_g4),
+  entry("mirage2000-g5", "05", photos.mirage2000_g5),
+  entry("mirage2000-g6", "06", photos.mirage2000_g6),
+  entry("mirage2000-g7", "07", photos.mirage2000_g7),
+  entry("mirage2000-g8", "08", photos.mirage2000_g8),
+];
+
 export const galleries = {
   "j-20": {
     years: "2016–2025",
@@ -603,6 +647,22 @@ export const galleries = {
   "f-2": {
     years: "2010–2024",
     images: f2Images,
+  },
+  "j-10": {
+    years: "2013–2025",
+    images: j10Images,
+  },
+  "jf-17": {
+    years: "2015–2025",
+    images: jf17Images,
+  },
+  "mig-29": {
+    years: "2012–2024",
+    images: mig29Images,
+  },
+  "mirage-2000": {
+    years: "2000–2016",
+    images: mirage2000Images,
   },
 };
 

@@ -25,6 +25,10 @@ export const slugs = {
   su35: "su-35",
   fa18: "fa-18",
   f2: "f-2",
+  j10: "j-10",
+  jf17: "jf-17",
+  mig29: "mig-29",
+  mirage2000: "mirage-2000",
 };
 
 export default {

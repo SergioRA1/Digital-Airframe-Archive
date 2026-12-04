@@ -290,4 +290,76 @@ export const usage = {
       },
     ],
   },
+  "j-10": {
+    summary:
+      "A single-engine Chinese multirole fighter with a canard delta layout, the most advanced version of the J-10 family now also flown by Pakistan.",
+    sections: [
+      {
+        title: "Capabilities",
+        text: "The J-10C carries an indigenous AESA fire-control radar, the WS-10B engine and PL-10 and PL-15 air-to-air missiles. It has eleven hardpoints for up to 5,600 kg of missiles, bombs and drop tanks, and a single GSh-23 cannon.",
+      },
+      {
+        title: "Use and operations",
+        text: "The J-10C entered combat service with the PLA Air Force in April 2018. The export version, the J-10CE, was ordered by Pakistan and its first aircraft were inducted in March 2022. The type is reported to have taken part in the May 2025 India–Pakistan conflict.",
+      },
+      {
+        title: "Limits and caveats",
+        text: "The airframe is not stealthy, though its radar signature is reported to be reduced. Some performance figures, such as service ceiling, are estimates rather than official numbers.",
+      },
+    ],
+  },
+  "jf-17": {
+    summary:
+      "A lightweight single-engine multirole fighter built jointly by Pakistan and China, and the mainstay of the Pakistan Air Force.",
+    sections: [
+      {
+        title: "Capabilities",
+        text: "The JF-17 carries air-to-air, air-to-surface and anti-ship weapons, guided and unguided bombs, and a twin-barrel cannon on up to seven hardpoints. The Block 3 adds an AESA radar, a helmet-mounted display and sight, and an infrared search and track system.",
+      },
+      {
+        title: "Use and operations",
+        text: "It entered PAF service in 2007 and has been used in anti-terror operations and in air-to-air and air-to-ground action, including during the 2019 and 2025 India–Pakistan clashes. It also serves with Myanmar, Nigeria and Azerbaijan, and is offered for export.",
+      },
+      {
+        title: "Limits and caveats",
+        text: "It is a lightweight design with a single engine and a modest payload compared with larger fighters. Some export and combat claims are reported rather than independently confirmed.",
+      },
+    ],
+  },
+  "mig-29": {
+    summary:
+      "A light, agile Russian fighter of the 1970s, built as the counterpart to the Su-27 and exported widely around the world.",
+    sections: [
+      {
+        title: "Capabilities",
+        text: "The MiG-29 is very agile at low speed, with a helmet-mounted sight and R-73 dogfight missiles giving it a strong close-range capability. It carries a 30 mm cannon and up to about seven hardpoints for air-to-air and, on later models, air-to-ground weapons.",
+      },
+      {
+        title: "Use and operations",
+        text: "It entered Soviet service in 1983 and was widely exported, with more than thirty nations operating it. It has seen combat in the Gulf War, the Kosovo War, the Kargil War and the war in Ukraine, where Ukrainian aircraft are reported to have been integrated with the AGM-88 HARM missile.",
+      },
+      {
+        title: "Limits and caveats",
+        text: "Early aircraft had limited fuel and range and lacked HOTAS and a data link, which restricted situational awareness. Many export versions were downgraded, and the type has had a mixed operational record depending on the operator.",
+      },
+    ],
+  },
+  "mirage-2000": {
+    summary:
+      "A compact French single-engine delta fighter, sold widely abroad and used in combat from the Gulf War to Ukraine.",
+    sections: [
+      {
+        title: "Capabilities",
+        text: "The Mirage 2000 pairs a single M53 turbofan with a fly-by-wire delta wing. It carries two 30 mm cannon and up to nine hardpoints for air-to-air missiles, laser-guided bombs and, on some versions, the ASMP nuclear missile. Later Mirage 2000-5 aircraft have the RDY multitarget radar and can fire up to six MICA missiles.",
+      },
+      {
+        title: "Use and operations",
+        text: "It entered French service in 1984 and has flown in the Gulf War, the Bosnian and Kosovo wars, Afghanistan and Syria. India used it in the Kargil War and in later clashes with Pakistan. France donated Mirage 2000-5 aircraft to Ukraine, with the first delivered in February 2025.",
+      },
+      {
+        title: "Limits and caveats",
+        text: "The airframe is small and not stealthy, and the type is being replaced in French service by the Rafale. Export fleets have faced high maintenance costs, and Taiwan has reported low readiness. Figures on this page describe the baseline aircraft, not every variant.",
+      },
+    ],
+  },
 };
