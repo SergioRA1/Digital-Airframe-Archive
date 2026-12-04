@@ -288,7 +288,7 @@ export default {
     {
       term: "Gyrfalcon",
       definition:
-        "El nombre que se usó para el FC-31 en la promoción para la exportación. El gyrfalcon es el halcón de mayor tamaño (el halcón gerifalte).",
+        "El nombre que se usó para el FC-31 en la promoción para la exportación. El gyrfalcon (gerifalte) es la especie de halcón de mayor tamaño.",
     },
     {
       term: "CATOBAR",

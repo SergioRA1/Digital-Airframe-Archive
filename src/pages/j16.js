@@ -120,7 +120,7 @@ const j16 = {
       group: "CONFIGURATION",
       label: "POWERPLANT",
       value: "2 × TURBOFAN",
-      unit: "AL-31FN → WS-10B",
+      unit: "AL-31F → WS-10B",
       detail:
         "Early aircraft used Russian-built AL-31 series engines. Later aircraft are reported to use the Chinese WS-10B.",
       confidence: "REPORTED",

@@ -225,7 +225,7 @@ export default {
         "Un vídeo muestra a un J-15T lanzado con catapulta electromagnética desde el portaaviones Fujian.",
     },
     {
-      title: "Fijación de radar sobre cazas japoneses",
+      title: "Bloqueo de radar sobre cazas japoneses",
       detail:
         "Japón afirma que J-15 del portaaviones Liaoning fijaron en dos ocasiones su radar sobre F-15 japoneses cerca de Okinawa. Japón protesta ante China.",
     },

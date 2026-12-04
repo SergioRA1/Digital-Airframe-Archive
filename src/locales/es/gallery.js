@@ -428,7 +428,7 @@ const captions = {
     title: "Rafale de Catar",
     subtitle: "Burdeos-Mérignac · 2019",
     description:
-      "El QA217, un Rafale para la Fuerza Aérea Emiral de Catar, en Burdeos-Mérignac, cerca de la planta de montaje de Dassault.",
+      "El QA217, un Rafale para la Fuerza Aérea de Catar, en Burdeos-Mérignac, cerca de la planta de montaje de Dassault.",
   },
   // Saab Gripen
   "gr-g1": {
@@ -879,10 +879,10 @@ const captions = {
       "Varios F-2 estacionados en la línea de vuelo de la base aérea de Andersen durante Cope North 2023.",
   },
   "f2-g4": {
-    title: "Despegue con poscombustión",
+    title: "Despegue con postcombustión",
     subtitle: "Guam · 2010",
     description:
-      "El F-2A 523 del 6.º Escuadrón despega de la base aérea de Andersen con la poscombustión encendida.",
+      "El F-2A 523 del 6.º Escuadrón despega de la base aérea de Andersen con la postcombustión encendida.",
   },
   "f2-g5": {
     title: "Tras el tsunami",

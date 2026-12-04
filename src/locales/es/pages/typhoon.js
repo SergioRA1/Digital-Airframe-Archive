@@ -198,7 +198,7 @@ export default {
       value: "600+",
       unit: "TODAS LAS VERSIONES",
       detail:
-        "Las entregas continúan respecto a unos pedidos que superan este total. Las cifras exactas cambian a medida que se entregan lotes.",
+        "Las entregas continúan, ya que los pedidos superan este total. Las cifras exactas cambian a medida que se entregan lotes.",
     },
   ],
 

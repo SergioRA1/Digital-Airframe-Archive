@@ -489,7 +489,7 @@ export default {
       note: "Referencia general y citas",
     },
     {
-      label: "CSIS ChinaPower — J-20 overview",
+      label: "CSIS ChinaPower — panorama del J-20",
       note: "Análisis y comparación con sus pares",
     },
     {

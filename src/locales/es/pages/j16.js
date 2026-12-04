@@ -87,7 +87,7 @@ export default {
     {
       label: "PLANTA MOTRIZ",
       value: "2 × TURBOFÁN",
-      unit: "AL-31FN → WS-10B",
+      unit: "AL-31F → WS-10B",
       detail:
         "Los primeros aviones usaron motores rusos de la serie AL-31. Se informa de que los posteriores usan el WS-10B chino.",
     },

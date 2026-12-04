@@ -63,7 +63,7 @@ export default {
     {
       label: "MISIÓN PRINCIPAL",
       value: "POLIVALENTE",
-      unit: "PRIMERO SUPERIORIDAD AÉREA",
+      unit: "ANTE TODO, SUPERIORIDAD AÉREA",
       detail:
         "El Block I está hecho para misiones aire-aire. Está previsto que los bloques posteriores añadan misiones aire-superficie y antibuque.",
     },
@@ -162,7 +162,7 @@ export default {
     {
       label: "VELOCIDAD MÁXIMA",
       value: "MACH 1,81",
-      unit: "A GRAN ALTITUD",
+      unit: "EN ALTITUD",
       detail:
         "La cifra de diseño publicada. En los ensayos en vuelo se alcanzó Mach 1,8 en 2024.",
     },
@@ -205,7 +205,7 @@ export default {
     {
       title: "Empieza el desarrollo",
       detail:
-        "Korea Aerospace Industries firma el contrato de desarrollo a gran escala. Ese mismo año, Estados Unidos se había negado a transferir cuatro tecnologías clave, entre ellas el radar AESA, que Corea del Sur decidió desarrollar por su cuenta.",
+        "Korea Aerospace Industries firma el contrato de desarrollo a gran escala. A principios de ese año, Estados Unidos se había negado a transferir cuatro tecnologías clave, entre ellas el radar AESA, que Corea del Sur decidió desarrollar por su cuenta.",
     },
     {
       title: "Presentación",

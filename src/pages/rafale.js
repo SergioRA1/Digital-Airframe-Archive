@@ -278,7 +278,7 @@ const rafale = {
       confidence: "CONFIRMED",
     },
     {
-      date: "12 MAY 1991",
+      date: "19 MAY 1991",
       title: "First Rafale C",
       detail:
         "The first prototype of the single-seat air force version takes to the air.",
