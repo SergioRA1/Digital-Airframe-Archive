@@ -982,6 +982,32 @@ function Lightbox({
       if (event.key === "ArrowRight") {
         onNext();
       }
+
+      // Keep Tab inside the viewer, so focus can't reach the page behind it.
+      if (event.key === "Tab" && dialogRef.current) {
+        const controls = [
+          ...dialogRef.current.querySelectorAll("button, a[href]"),
+        ];
+
+        if (controls.length === 0) {
+          return;
+        }
+
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        const active = document.activeElement;
+
+        if (event.shiftKey && (active === first || active === dialogRef.current)) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && active === last) {
+          event.preventDefault();
+          first.focus();
+        } else if (!dialogRef.current.contains(active)) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     };
 
     document.body.style.overflow = "hidden";
@@ -1032,6 +1058,9 @@ function Lightbox({
           }}
           onTouchStart={(event) => {
             touchStart.current = event.touches[0].clientX;
+          }}
+          onTouchCancel={() => {
+            touchStart.current = null;
           }}
           onTouchEnd={(event) => {
             if (touchStart.current === null) {

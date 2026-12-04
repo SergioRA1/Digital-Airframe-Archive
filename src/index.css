@@ -177,4 +177,65 @@
       visibility: visible;
     }
   }
+
+  /* Printing: black text on white, without the fixed header, controls and
+     backdrop, and with every animated element shown in place. SVG drawings
+     keep their own colours and transforms. */
+  @media print {
+    html,
+    body {
+      background: #fff !important;
+      color: #000 !important;
+    }
+
+    header,
+    nav,
+    button,
+    video,
+    canvas,
+    .fixed,
+    .sticky {
+      display: none !important;
+    }
+
+    body *:not(svg, svg *) {
+      color: #000 !important;
+      background-color: transparent !important;
+      border-color: #bbb !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .min-h-screen {
+      min-height: 0 !important;
+    }
+
+    main p a[href^="http"]::after {
+      content: " (" attr(href) ")";
+      font-size: 0.85em;
+      word-break: break-all;
+    }
+
+    figure,
+    img,
+    tr,
+    li {
+      break-inside: avoid;
+    }
+
+    h1,
+    h2,
+    h3 {
+      break-after: avoid;
+    }
+
+    img,
+    svg {
+      max-width: 100% !important;
+    }
+  }
 }

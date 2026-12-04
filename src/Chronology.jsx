@@ -480,7 +480,7 @@ function Chronology({ introDelay = 0.1, translation }) {
                 })}
 
                 {events.map((event) => {
-                  const shown = matches(event);
+                  const visible = matches(event);
                   const isActive = event.id === activeId;
                   const x = xFor(event.year);
                   const y = yFor(event.slug);
@@ -488,9 +488,40 @@ function Chronology({ introDelay = 0.1, translation }) {
                   return (
                     <g
                       key={event.id}
-                      onMouseEnter={() => shown && setActiveId(event.id)}
-                      onClick={() => shown && setActiveId(event.id)}
-                      className={shown ? "cursor-pointer" : ""}
+                      data-dot={event.id}
+                      onMouseEnter={() => visible && setActiveId(event.id)}
+                      onClick={() => visible && setActiveId(event.id)}
+                      // Keyboard: the selected dot is in the tab order, and
+                      // the arrow keys move between the dots shown, in date
+                      // order (roving tabindex).
+                      role={visible ? "button" : undefined}
+                      tabIndex={visible && event.id === active?.id ? 0 : undefined}
+                      aria-pressed={visible ? isActive : undefined}
+                      aria-label={
+                        visible
+                          ? `${date(event.date)} · ${event.designation} · ${shown(event).title}`
+                          : undefined
+                      }
+                      onKeyDown={(keyEvent) => {
+                        if (
+                          !visible ||
+                          (keyEvent.key !== "ArrowRight" && keyEvent.key !== "ArrowLeft")
+                        ) {
+                          return;
+                        }
+
+                        keyEvent.preventDefault();
+                        const index = filtered.findIndex((item) => item.id === event.id);
+                        const step = keyEvent.key === "ArrowRight" ? 1 : -1;
+                        const next = filtered[(index + step + filtered.length) % filtered.length];
+
+                        setActiveId(next.id);
+                        keyEvent.currentTarget
+                          .closest("svg")
+                          ?.querySelector(`[data-dot="${CSS.escape(next.id)}"]`)
+                          ?.focus();
+                      }}
+                      className={visible ? "cursor-pointer" : ""}
                     >
                       {/* A larger invisible target makes small dots easy to hit. */}
                       <circle cx={x} cy={y} r={11} fill="transparent" />
@@ -506,7 +537,7 @@ function Chronology({ introDelay = 0.1, translation }) {
                         }}
                         animate={{
                           r: isActive ? 7.5 : 4.5,
-                          opacity: shown ? 1 : 0.1,
+                          opacity: visible ? 1 : 0.1,
                         }}
                         transition={{
                           type: "spring",
@@ -515,7 +546,7 @@ function Chronology({ introDelay = 0.1, translation }) {
                         }}
                       />
 
-                      {shown && isActive && (
+                      {visible && isActive && (
                         <m.circle
                           cx={x}
                           cy={y}
